@@ -1,0 +1,62 @@
+layers:
+  ui:
+    paths:
+      - "apps/**/src/pages/**"
+      - "apps/**/src/components/**"
+      - "apps/**/src/**/ui/**"
+      - "apps/**/src/**/screens/**"
+      - "apps/**/src/**/routes/**"
+      - "apps/**/src/App.tsx"
+    can_import:
+      - usecase
+      - domain
+      - shared
+
+  usecase:
+    paths:
+      - "apps/**/src/features/**/hooks/**"
+      - "apps/**/src/features/**/usecases/**"
+      - "apps/**/src/**/hooks/**"
+      - "apps/**/src/**/usecases/**"
+    can_import:
+      - domain
+      - adapter
+      - shared
+
+  domain:
+    paths:
+      - "apps/**/src/domain/**"
+      - "packages/domain/**"
+      - "apps/**/src/**/schema/**"
+      - "apps/**/src/**/types/**"
+    can_import:
+      - shared
+
+  adapter:
+    paths:
+      - "apps/**/src/adapters/**"
+      - "apps/**/src/**/api/**"
+      - "apps/**/src/**/storage/**"
+      - "apps/**/src/**/persistence/**"
+    can_import:
+      - domain
+      - shared
+
+  infra:
+    paths:
+      - "apps/**/worker/**"
+      - "apps/**/src/infra/**"
+      - "apps/**/src/**/cloudflare/**"
+    can_import:
+      - domain
+      - adapter
+      - shared
+
+  shared:
+    paths:
+      - "apps/**/src/shared/**"
+      - "packages/ui/**"
+      - "packages/design-tokens/**"
+      - "packages/shared/**"
+    can_import:
+      - shared

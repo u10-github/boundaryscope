@@ -1,0 +1,54 @@
+# Rules for architecture-aware tangled app fixture
+#
+# This ruleset models a conceptual Clean Architecture using the existing
+# BoundaryScope layer schema (ui / usecase / domain / adapter / shared).
+#
+# Conceptual mapping:
+#   core      → domain
+#   extension → adapter
+#   features  → usecase
+#   app       → ui
+#   shared    → shared
+#
+# The fixture intentionally violates these boundaries. This ruleset
+# helps detect those violations.
+
+layers:
+  domain:
+    paths:
+      - "**/src/core/**"
+    can_import:
+      - domain
+      - shared
+
+  adapter:
+    paths:
+      - "**/src/extension/**"
+    can_import:
+      - adapter
+      - domain
+      - shared
+
+  usecase:
+    paths:
+      - "**/src/features/**"
+    can_import:
+      - usecase
+      - domain
+      - adapter
+      - shared
+
+  ui:
+    paths:
+      - "**/src/app/**"
+    can_import:
+      - ui
+      - usecase
+      - domain
+      - shared
+
+  shared:
+    paths:
+      - "**/src/shared/**"
+    can_import:
+      - shared

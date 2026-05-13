@@ -1,0 +1,152 @@
+{
+  "$schema": "https://boundaryscope.local/schemas/projectmap.schema.json",
+  "project": {
+    "name": "BoundaryScope",
+    "mission": "Help humans and AI detect architectural drift early, especially responsibility concentration and dependency boundary violations, so the codebase can be fixed before it breaks.",
+    "primaryTarget": "Non-professional coders who build personal apps with AI and need help detecting codebase structure drift.",
+    "firstUser": "NextRound development workflow"
+  },
+  "sourceOfTruth": {
+    "humanEntry": ["README.md", "AGENTS.md", "TODO.md"],
+    "aiEntry": ["Projectmap.json", "docs/ai-context.md", "docs/architecture.md", "docs/adr/"],
+    "taskState": "TODO.md",
+    "architecture": "docs/architecture.md",
+    "decisions": "docs/adr/",
+    "workLog": "docs/log/"
+  },
+  "mvpScope": {
+    "detects": ["responsibility-concentration", "boundary-violation"],
+    "outputs": [
+      "reports/boundary-scope/report.json",
+      "reports/boundary-scope/report.md",
+      "reports/boundary-scope/agent-state.json",
+      "reports/boundary-scope/next-action.json",
+      "reports/boundary-scope/agent-summary.md"
+    ],
+    "nonScope": [
+      "LLM API integration",
+      "AI semantic analysis as primary detector",
+      "auto-refactoring",
+      "hosted SaaS",
+      "VS Code extension",
+      "full dependency graph visualization",
+      "multi-language support"
+    ]
+  },
+  "directories": [
+    {
+      "path": "apps/cli/",
+      "responsibility": "CLI orchestration, argument parsing, wiring sensors/rules/core/report together.",
+      "mustNotContain": [
+        "analysis policy",
+        "sensor implementation details beyond orchestration",
+        "report rendering rules beyond command wiring"
+      ],
+      "publicEntryPoints": ["apps/cli/src/main.ts"]
+    },
+    {
+      "path": "packages/core/",
+      "responsibility": "Pure domain model and analyzers for responsibility concentration and boundary violations.",
+      "mustNotContain": [
+        "dependency-cruiser imports",
+        "ts-morph imports",
+        "YAML parsing",
+        "filesystem access",
+        "React/UI code",
+        "NextRound-specific assumptions"
+      ],
+      "publicEntryPoints": ["packages/core/src/index.ts"]
+    },
+    {
+      "path": "packages/sensors/",
+      "responsibility": "Read source/tool facts and convert them into BoundaryScope core models.",
+      "mustNotContain": ["risk policy", "boundary decision policy", "report rendering"],
+      "publicEntryPoints": ["packages/sensors/src/index.ts"]
+    },
+    {
+      "path": "packages/rules/",
+      "responsibility": "Load rule definitions and classify files into layers.",
+      "mustNotContain": ["sensor execution", "risk scoring", "report rendering"],
+      "publicEntryPoints": [
+        "packages/rules/src/index.ts",
+        "packages/rules/rules/nextround.rules.yaml"
+      ]
+    },
+    {
+      "path": "packages/report/",
+      "responsibility": "Assemble JSON/Markdown reports from core findings.",
+      "mustNotContain": ["source scanning", "boundary policy", "project-specific rule definitions"],
+      "publicEntryPoints": ["packages/report/src/index.ts"]
+    },
+    {
+      "path": "docs/",
+      "responsibility": "Persistent architecture, decision, and AI handoff documentation.",
+      "mustNotContain": ["generated reports", "source code outputs", "secrets"],
+      "publicEntryPoints": [
+        "docs/ai-context.md",
+        "docs/architecture.md",
+        "docs/adr/",
+        "docs/log/",
+        "docs/use-cases/",
+        "docs/agent-skills/",
+        "docs/project-bootstrap.md",
+        "docs/safety-policy.md"
+      ]
+    },
+    {
+      "path": ".codex/",
+      "responsibility": "Codex skills for AI agent workflows.",
+      "mustNotContain": ["secrets", "generated reports", "production-only implementation logic"],
+      "publicEntryPoints": [
+        ".codex/skills/boundaryscope-triage/",
+        ".codex/skills/boundaryscope-calibrate-rules/",
+        ".codex/skills/boundaryscope-change-guard/",
+        ".codex/skills/boundaryscope-recursive-refactor/"
+      ]
+    },
+    {
+      "path": "tests/",
+      "responsibility": "Unit tests for analyzers, rules, and reports.",
+      "mustNotContain": ["production-only implementation logic"],
+      "publicEntryPoints": ["tests/analyzers.test.ts"]
+    },
+    {
+      "path": "reports/",
+      "responsibility": "Generated local reports, ignored by git.",
+      "mustNotContain": ["source of truth", "hand-written project rules"],
+      "publicEntryPoints": []
+    }
+  ],
+  "dependencyRules": [
+    {
+      "from": "apps/cli/",
+      "mayDependOn": ["packages/core/", "packages/sensors/", "packages/rules/", "packages/report/"]
+    },
+    {
+      "from": "packages/core/",
+      "mayDependOn": []
+    },
+    {
+      "from": "packages/sensors/",
+      "mayDependOn": ["packages/core/", "packages/rules/"]
+    },
+    {
+      "from": "packages/rules/",
+      "mayDependOn": ["packages/core/"]
+    },
+    {
+      "from": "packages/report/",
+      "mayDependOn": ["packages/core/"]
+    }
+  ],
+  "verification": {
+    "requiredBeforeCompletion": ["npm run typecheck", "npm run test"],
+    "manualSmoke": "npm run scan -- --target . --rules packages/rules/rules/nextround.rules.yaml"
+  },
+  "safety": {
+    "localFirst": true,
+    "sendSourceCodeToExternalServices": false,
+    "includeSourceContentsInReportsByDefault": false,
+    "collectSecretsOrEnv": false
+  }
+}

@@ -1,0 +1,39 @@
+# Rules for vibe-coded tangled app fixture
+#
+# This ruleset does not assume a strict clean architecture.
+# It supports structure discovery, especially responsibility concentration.
+#
+# Layer mapping:
+#   components/, App.tsx, main.tsx  → ui
+#   hooks/                          → usecase
+#   utils/, types.ts, constants.ts  → domain
+
+layers:
+  ui:
+    paths:
+      - "**/src/components/**"
+      - "**/src/App.tsx"
+      - "**/src/main.tsx"
+    can_import:
+      - ui
+      - usecase
+      - domain
+      - shared
+
+  usecase:
+    paths:
+      - "**/src/hooks/**"
+    can_import:
+      - usecase
+      - domain
+      - adapter
+      - shared
+
+  domain:
+    paths:
+      - "**/src/utils/**"
+      - "**/src/types.ts"
+      - "**/src/constants.ts"
+    can_import:
+      - domain
+      - shared

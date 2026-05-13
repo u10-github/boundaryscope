@@ -1,0 +1,44 @@
+{
+  "name": "boundary-scope",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.x",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11"
+  },
+  "description": "Local-first detector for responsibility concentration and dependency boundary violations in AI-assisted codebases.",
+  "scripts": {
+    "scan": "tsx apps/cli/src/main.ts scan",
+    "agent": "tsx apps/cli/src/main.ts agent",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && npm run test && tsc -p tsconfig.json",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "eslint .",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run arch",
+    "arch": "depcruise . --config .dependency-cruiser.cjs",
+    "knip:advisory": "knip || true",
+    "security:audit": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "minimatch": "^10.0.1",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "^22.10.2",
+    "dependency-cruiser": "^16.9.0",
+    "eslint": "10.3.0",
+    "eslint-config-prettier": "10.1.8",
+    "knip": "6.12.0",
+    "prettier": "3.8.3",
+    "ts-morph": "^25.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "8.59.2",
+    "vitest": "^2.1.8"
+  }
+}

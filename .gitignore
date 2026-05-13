@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+reports/
+.agent/
+.env
+.env.*
+.DS_Store
+tests/fixtures/real-world/
+docs/log/
