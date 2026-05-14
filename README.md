@@ -53,7 +53,7 @@ BoundaryScope produces **deterministic static facts**. It never calls an LLM, ne
 BoundaryScope is currently distributed as a **clone-and-run local tool**. It is not published as a maintained npm package.
 
 ```bash
-git clone https://github.com/<owner>/boundaryscope.git
+git clone https://github.com/u10-github/boundaryscope.git
 cd boundaryscope
 npm install
 npm run build
@@ -173,7 +173,7 @@ BoundaryScope は**決定的な静的ファクト**だけを生成します。LL
 BoundaryScope は **clone-and-run ローカルツール**として配布されています。メンテナンスされた npm パッケージとしては公開していません。
 
 ```bash
-git clone https://github.com/<owner>/boundaryscope.git
+git clone https://github.com/u10-github/boundaryscope.git
 cd boundaryscope
 npm install
 npm run build

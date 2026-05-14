@@ -19,7 +19,7 @@ This repository is **not maintained as a community project**.
 
 ## Why?
 
-BoundaryScope was created to solve specific problems in the maintainer's development workflow, primarily for the NextRound project. It is shared publicly as a reference for others facing similar challenges, not as a community-maintained open source project.
+BoundaryScope was created to solve specific problems in the maintainer's own development workflow. It is shared publicly as a reference for others facing similar challenges, not as a community-maintained open source project.
 
 ## Breaking changes
 
